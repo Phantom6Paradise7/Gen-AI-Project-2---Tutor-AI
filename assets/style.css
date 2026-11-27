@@ -1,0 +1,325 @@
+/* ==========================================================================
+   AI Tutor – Intelligent Personal Learning Assistant
+   Modern Deep Navy Theme & Responsive Layout
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg-primary: #070b14;
+    --bg-secondary: #0d1424;
+    --bg-card: rgba(17, 26, 46, 0.85);
+    --bg-card-hover: rgba(24, 36, 62, 0.95);
+    --bg-elevated: #141e33;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-accent: rgba(99, 102, 241, 0.45);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --gradient-brand: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 8px 30px rgba(2, 6, 23, 0.45);
+}
+
+/* Global App Canvas */
+html, body, [data-testid="stAppViewContainer"] {
+    background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.08), transparent 45%),
+                var(--bg-primary) !important;
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(7, 11, 20, 0.72) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Main container width & spacing */
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1120px !important;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0a101f 0%, #070b14 100%) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding-top: 1.2rem !important;
+}
+
+/* Typography & Code */
+h1, h2, h3, h4 {
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em;
+}
+
+p, li, label, .stMarkdown {
+    color: var(--text-secondary);
+}
+
+code, pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+pre {
+    background-color: #090e1a !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.9rem 1rem !important;
+}
+
+/* Brand Header Banner */
+.tutor-hero {
+    background: linear-gradient(135deg, rgba(30, 41, 82, 0.75) 0%, rgba(17, 24, 39, 0.9) 100%);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.tutor-hero-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.tutor-hero-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0.25rem 0 0 0;
+}
+
+.tutor-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.tutor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+}
+
+.tutor-badge.purple {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: rgba(139, 92, 246, 0.38);
+    color: #c4b5fd;
+}
+
+.tutor-badge.green {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+}
+
+.tutor-badge.amber {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+}
+
+/* Minimal Cards */
+.tutor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 4px 18px rgba(2, 6, 23, 0.3);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tutor-card:hover {
+    border-color: rgba(99, 102, 241, 0.38);
+}
+
+.metric-card {
+    background: linear-gradient(160deg, rgba(20, 30, 56, 0.9) 0%, rgba(13, 20, 36, 0.95) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    text-align: left;
+}
+
+.metric-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.metric-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.metric-sub {
+    font-size: 0.78rem;
+    color: #93c5fd;
+    margin-top: 0.25rem;
+}
+
+/* Chat Messages Styling */
+[data-testid="stChatMessage"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 0.95rem 1.15rem !important;
+    margin-bottom: 0.75rem !important;
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28);
+}
+
+/* Subtle accent left border for assistant vs user */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(30, 41, 59, 0.88) 100%) !important;
+    border-color: rgba(59, 130, 246, 0.32) !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+    background: linear-gradient(135deg, rgba(17, 25, 45, 0.95) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
+    border-color: rgba(139, 92, 246, 0.24) !important;
+}
+
+/* Chat Input Bar */
+[data-testid="stChatInput"] {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-accent) !important;
+    border-radius: var(--radius-lg) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: var(--text-primary) !important;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border-subtle) !important;
+    background: rgba(22, 33, 58, 0.9) !important;
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+    transition: all 0.18s ease !important;
+}
+
+.stButton > button:hover {
+    border-color: var(--accent-blue) !important;
+    background: rgba(37, 99, 235, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"] {
+    background: var(--gradient-brand) !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+}
+
+/* Inputs, Selectboxes & TextAreas */
+[data-baseweb="select"] > div,
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea,
+.stNumberInput > div > div > input {
+    background-color: var(--bg-elevated) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.4rem;
+    background: rgba(13, 20, 36, 0.8);
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    padding: 0.45rem 0.95rem !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: var(--gradient-brand) !important;
+    color: #ffffff !important;
+}
+
+/* Expander & File Uploader */
+[data-testid="stExpander"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+[data-testid="stFileUploader"] section {
+    background: rgba(17, 26, 46, 0.65) !important;
+    border: 1px dashed rgba(99, 102, 241, 0.45) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+/* Status Pill inside messages */
+.msg-meta {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+    }
+    .tutor-hero {
+        padding: 0.95rem 1rem;
+    }
+    .tutor-hero-title {
+        font-size: 1.15rem;
+    }
+}
